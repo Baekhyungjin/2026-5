@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude 5월 업데이트 — 쉽게 보기</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Nanum+Gothic+Coding&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdfaf4;
+    --bg2: #fff8ed;
+    --bg3: #fffef8;
+    --orange: #ff6b35;
+    --orange-light: #fff0ea;
+    --orange-mid: #ffd9c8;
+    --blue: #3b82f6;
+    --blue-light: #eff6ff;
+    --green: #16a34a;
+    --green-light: #f0fdf4;
+    --yellow: #f59e0b;
+    --yellow-light: #fffbeb;
+    --purple: #7c3aed;
+    --purple-light: #f5f3ff;
+    --text: #1c1917;
+    --text2: #57534e;
+    --text3: #a8a29e;
+    --border: #e7e5e4;
+    --card: #ffffff;
+    --shadow: 0 2px 16px rgba(0,0,0,0.06);
+    --shadow-hover: 0 6px 28px rgba(0,0,0,0.11);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nanum Gothic', sans-serif;
+    line-height: 1.6;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #fff7f0 0%, #fef3e2 50%, #f0f9ff 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 3.5rem 1.5rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,53,0.07) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59,130,246,0.07) 0%, transparent 70%);
+    bottom: -80px; left: -80px;
+    pointer-events: none;
+  }
+
+  .hero-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--orange-light);
+    border: 1.5px solid var(--orange-mid);
+    color: var(--orange);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1.2rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hero h1 {
+    font-family: 'Gaegu', cursive;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 0.9rem;
+  }
+  .hero h1 .highlight {
+    color: var(--orange);
+    position: relative;
+    display: inline-block;
+  }
+  .hero h1 .highlight::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 2px;
+    width: 100%; height: 6px;
+    background: rgba(255,107,53,0.18);
+    border-radius: 3px;
+    z-index: -1;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text2);
+    max-width: 500px;
+    margin: 0 auto 1.8rem;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+  .hero-tag {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.28rem 0.8rem;
+    font-size: 0.78rem;
+    color: var(--text2);
+    box-shadow: var(--shadow);
+  }
+  .hero-tag .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+  }
+
+  /* ── CONTAINER ── */
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.2rem;
+  }
+
+  /* ── SECTION LABEL ── */
+  .sec-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin: 2.8rem 0 1.2rem;
+  }
+  .sec-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── BIG NEWS BANNER ── */
+  .big-news {
+    background: linear-gradient(120deg, #fff1eb 0%, #fff8f0 100%);
+    border: 1.5px solid var(--orange-mid);
+    border-radius: 16px;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 1.2rem;
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+    animation: slideIn 0.5s ease both;
+  }
+  .big-news-icon {
+    font-size: 2.4rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .big-news-body {}
+  .big-news-date {
+    font-family: 'Nanum Gothic Coding', monospace;
+    font-size: 0.7rem;
+    color: var(--orange);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.06em;
+  }
+  .big-news h2 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 0.45rem;
+  }
+  .big-news p {
+    font-size: 0.88rem;
+    color: var(--text2);
+    line-height: 1.65;
+  }
+  .big-news .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+  }
+
+  /* ── SIMPLE TAG ── */
+  .stag {
+    font-size: 0.73rem;
+    font-weight: 700;
+    padding: 0.2rem 0.65rem;
+    border-radius: 6px;
+  }
+  .stag-orange { background: var(--orange-light); color: var(--orange); }
+  .stag-blue   { background: var(--blue-light); color: var(--blue); }
+  .stag-green  { background: var(--green-light); color: var(--green); }
+  .stag-yellow { background: var(--yellow-light); color: var(--yellow); }
+  .stag-purple { background: var(--purple-light); color: var(--purple); }
+
+  /* ── CARD GRID ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.3rem 1.4rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    animation: fadeUp 0.4s ease both;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: #d1d5db;
+  }
+  .card:nth-child(1){animation-delay:.05s}
+  .card:nth-child(2){animation-delay:.1s}
+  .card:nth-child(3){animation-delay:.15s}
+  .card:nth-child(4){animation-delay:.2s}
+  .card:nth-child(5){animation-delay:.25s}
+  .card:nth-child(6){animation-delay:.3s}
+  .card:nth-child(7){animation-delay:.35s}
+
+  .card-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.7rem;
+    display: block;
+  }
+  .card h3 {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 0.45rem;
+  }
+  .card p {
+    font-size: 0.84rem;
+    color: var(--text2);
+    line-height: 1.62;
+  }
+  .card .card-tag {
+    margin-top: 0.8rem;
+  }
+
+  /* ── TIMELINE LIST ── */
+  .tl-list {
+    list-style: none;
+    position: relative;
+    padding-left: 1.8rem;
+  }
+  .tl-list::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 6px; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--orange), var(--border));
+    border-radius: 2px;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.4rem;
+    animation: fadeUp 0.4s ease both;
+  }
+  .tl-item:nth-child(1){animation-delay:.05s}
+  .tl-item:nth-child(2){animation-delay:.1s}
+  .tl-item:nth-child(3){animation-delay:.15s}
+  .tl-item:nth-child(4){animation-delay:.2s}
+  .tl-item:nth-child(5){animation-delay:.25s}
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -1.48rem;
+    top: 6px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: white;
+    border: 2.5px solid var(--orange);
+    box-shadow: 0 0 0 3px rgba(255,107,53,0.12);
+  }
+  .tl-date {
+    font-family: 'Nanum Gothic Coding', monospace;
+    font-size: 0.7rem;
+    color: var(--orange);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.06em;
+  }
+  .tl-card {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .tl-card h4 {
+    font-size: 0.93rem;
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+    color: var(--text);
+  }
+  .tl-card p {
+    font-size: 0.83rem;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  /* ── MODEL TABLE ── */
+  .model-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .model-row {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+    animation: fadeUp 0.4s ease both;
+  }
+  .model-row:hover { transform: translateX(4px); }
+  .model-row.best {
+    border-color: var(--orange-mid);
+    background: var(--orange-light);
+  }
+  .model-row:nth-child(1){animation-delay:.05s}
+  .model-row:nth-child(2){animation-delay:.1s}
+  .model-row:nth-child(3){animation-delay:.15s}
+  .model-row:nth-child(4){animation-delay:.2s}
+  .model-row:nth-child(5){animation-delay:.25s}
+
+  .model-emoji { font-size: 1.6rem; flex-shrink: 0; }
+  .model-info { flex: 1; }
+  .model-name {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+  .model-desc {
+    font-size: 0.81rem;
+    color: var(--text2);
+  }
+  .model-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ── CONNECTOR PILLS ── */
+  .pill-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 999px;
+    padding: 0.38rem 1rem;
+    font-size: 0.82rem;
+    color: var(--text);
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .pill:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+  .pill-new { border-color: var(--orange-mid); background: var(--orange-light); color: var(--orange); }
+  .pill-new::before { content: 'NEW'; font-size: 0.62rem; background: var(--orange); color: white; padding: 0.1rem 0.4rem; border-radius: 3px; }
+
+  /* ── TIP BOX ── */
+  .tip-box {
+    background: var(--blue-light);
+    border: 1.5px solid #bfdbfe;
+    border-radius: 14px;
+    padding: 1.3rem 1.5rem;
+    margin: 1.2rem 0;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    box-shadow: var(--shadow);
+  }
+  .tip-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .tip-body {}
+  .tip-title { font-size: 0.88rem; font-weight: 800; color: var(--blue); margin-bottom: 0.3rem; }
+  .tip-body p { font-size: 0.84rem; color: #1d4ed8; line-height: 1.6; }
+
+  /* ── SUCCESS STORY ── */
+  .story-box {
+    background: var(--green-light);
+    border: 1.5px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 1.3rem 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .story-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--green);
+    margin-bottom: 0.6rem;
+  }
+  .story-box p {
+    font-size: 0.85rem;
+    color: #166534;
+    line-height: 1.65;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: white;
+    border-top: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    margin-top: 3rem;
+  }
+  footer p {
+    font-size: 0.78rem;
+    color: var(--text3);
+    line-height: 1.7;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(14px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes slideIn {
+    from { opacity:0; transform:translateX(-10px); }
+    to   { opacity:1; transform:translateX(0); }
+  }
+
+  .hero { animation: fadeUp 0.6s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 500px) {
+    .big-news { flex-direction: column; }
+    .model-row { flex-wrap: wrap; }
+  }
+
+  /* ── BACK NAV HEADER ── */
+  .back-nav {
+    position: sticky;
+    top: 0;
+    z-index: 99999;
+    background: rgba(20, 33, 61, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.8rem 1.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .back-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .back-to-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+  }
+  .back-to-main:hover {
+    opacity: 0.8;
+  }
+  .back-nav-title {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    font-weight: 700;
+  }
+  @media(max-width: 600px) {
+    .back-nav-title { display: none; }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="back-nav">
+  <div class="back-nav-inner">
+    <a href="index.html" class="back-to-main">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" style="vertical-align: middle;">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span style="vertical-align: middle;">메인 홈으로 돌아가기</span>
+    </a>
+    <span class="back-nav-title">Claude 5월 업데이트 요약보고서</span>
+  </div>
+</header>
+
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-chip">🗓️ 2026년 5월 업데이트</div>
+  <h1>Claude가 이번 달<br><span class="highlight">이렇게 달라졌어요!</span></h1>
+  <p class="hero-desc">어렵지 않아요 😊 AI를 처음 써보시는 분도 바로 이해할 수 있게 정리했습니다.</p>
+  <div class="hero-tags">
+    <span class="hero-tag"><span class="dot" style="background:#ff6b35"></span>새 모델 출시</span>
+    <span class="hero-tag"><span class="dot" style="background:#3b82f6"></span>더 똑똑한 에이전트</span>
+    <span class="hero-tag"><span class="dot" style="background:#16a34a"></span>새 앱 연동</span>
+    <span class="hero-tag"><span class="dot" style="background:#f59e0b"></span>코딩 도구 강화</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 이번 달 가장 큰 뉴스 -->
+  <div class="sec-label">🔥 이번 달 가장 큰 소식</div>
+
+  <div class="big-news" style="animation-delay:0.1s">
+    <div class="big-news-icon">🚀</div>
+    <div class="big-news-body">
+      <div class="big-news-date">MAY 28, 2026</div>
+      <h2>Claude Opus 4.8 — 역대 가장 정직하고 똑똑한 Claude 등장!</h2>
+      <p>코딩·추론·실무 능력 모든 항목에서 이전 버전(Opus 4.7)을 뛰어넘었습니다. 특히 <strong>"틀렸을 때 솔직하게 말하는 능력"</strong>이 크게 강화됐어요. 실수를 숨기지 않고 스스로 알려주는 Claude가 됐습니다. 가격은 그대로!</p>
+      <div class="tag-row">
+        <span class="stag stag-orange">최신 플래그십</span>
+        <span class="stag stag-green">정직성 대폭 강화</span>
+        <span class="stag stag-blue">동일 가격 유지</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="big-news" style="animation-delay:0.15s; border-color:#bfdbfe; background:linear-gradient(120deg,#eff6ff,#f8faff)">
+    <div class="big-news-icon">⚡</div>
+    <div class="big-news-body">
+      <div class="big-news-date" style="color:#3b82f6">MAY 8, 2026</div>
+      <h2>Claude Opus 4.7 — 코딩 벤치마크 87.6% 달성!</h2>
+      <p>소프트웨어 개발 능력 테스트(SWE-Bench)에서 이전보다 13점 높은 87.6%를 기록했습니다. 이미지 분석 해상도는 3배 높아졌고, 가격은 유지됩니다. 5월 최대 업데이트였습니다.</p>
+      <div class="tag-row">
+        <span class="stag stag-blue">SWE-Bench 87.6%</span>
+        <span class="stag stag-purple">이미지 3× 해상도</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 새로운 기능 쉽게 설명 -->
+  <div class="sec-label">✨ 어떤 기능이 새로 생겼나요?</div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🎛️</span>
+      <h3>노력 조절 기능</h3>
+      <p>Claude에게 "간단히 답해줘" 또는 "깊이 생각해서 답해줘"를 직접 설정할 수 있게 됐어요. 빠른 질문엔 빠르게, 중요한 작업엔 깊이 — 내가 원하는 대로!</p>
+      <div class="card-tag"><span class="stag stag-orange">Effort Control</span></div>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">🧠</span>
+      <h3>에이전트 스스로 학습 (Dreaming)</h3>
+      <p>AI 에이전트가 지난 대화를 복습해서 반복 실수를 줄이고 더 나은 방식을 기억해요. 마치 사람처럼 경험에서 배우는 AI입니다.</p>
+      <div class="card-tag"><span class="stag stag-purple">Dreaming 기능</span></div>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">🤝</span>
+      <h3>팀으로 일하는 AI (Multi-Agent)</h3>
+      <p>이제 여러 AI가 팀을 이뤄 큰 일을 나눠서 동시에 처리합니다. 리더 AI가 전문 AI들에게 역할을 나눠주는 방식이에요.</p>
+      <div class="card-tag"><span class="stag stag-blue">Multi-Agent Orchestration</span></div>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">📋</span>
+      <h3>결과물 자체 채점 (Outcomes)</h3>
+      <p>AI가 스스로 "내 답이 잘 됐나?"를 기준에 따라 채점하고 품질을 확인합니다. 결과물의 신뢰도가 높아져요.</p>
+      <div class="card-tag"><span class="stag stag-yellow">Outcomes 자동 채점</span></div>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">⚡</span>
+      <h3>빠른 모드 3배 저렴해짐</h3>
+      <p>Opus 4.8의 빠른 답변 모드는 2.5배 속도로, 이전보다 비용이 3분의 1로 줄었습니다. 더 많이 써도 부담이 적어요.</p>
+      <div class="card-tag"><span class="stag stag-green">Fast Mode 비용 ↓ 3×</span></div>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">🔒</span>
+      <h3>기업용 권한 관리 강화</h3>
+      <p>회사에서 Claude를 쓸 때, 누가 어떤 기능을 쓸 수 있는지 역할별로 세밀하게 설정할 수 있게 됐어요.</p>
+      <div class="card-tag"><span class="stag stag-blue">Enterprise 전용</span></div>
+    </div>
+  </div>
+
+  <!-- 개발자용 Claude Code -->
+  <div class="sec-label">💻 개발자를 위한 Claude Code 업데이트</div>
+
+  <div class="tip-box">
+    <div class="tip-icon">💡</div>
+    <div class="tip-body">
+      <div class="tip-title">Claude Code가 뭔가요?</div>
+      <p>코드를 짜는 개발자들이 쓰는 Claude 전용 도구예요. 터미널(검은 화면)에서 코드 작성·수정·테스트를 AI가 직접 도와줍니다.</p>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🌊</span>
+      <h3>Dynamic Workflows</h3>
+      <p>아주 큰 코드 작업을 수백 개의 AI가 병렬로 나눠서 처리합니다. 혼자 처리하면 몇 주 걸릴 일을 며칠 만에 완료!</p>
+      <div class="card-tag"><span class="stag stag-orange">Max·Team·Enterprise</span></div>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">🗂️</span>
+      <h3>멀티 세션 관리 (Agent View)</h3>
+      <p>여러 AI 작업을 동시에 돌리면서 한눈에 모니터링할 수 있어요. 필요할 때만 개입하면 됩니다.</p>
+      <div class="card-tag"><span class="stag stag-blue">5월 11일 출시</span></div>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">🔌</span>
+      <h3>자동 플러그인 로딩</h3>
+      <p>특정 폴더(.claude/skills)에 파일을 넣으면 Claude Code가 알아서 기능을 불러와요. 설정이 훨씬 쉬워졌습니다.</p>
+      <div class="card-tag"><span class="stag stag-green">5월 말 출시</span></div>
+    </div>
+  </div>
+
+  <!-- 성공 사례 -->
+  <div class="story-box" style="margin-top:0.5rem">
+    <div class="story-header">🏆 이런 일이 실제로 가능해졌어요!</div>
+    <p>개발자 Jarred Sumner는 Dynamic Workflows로 <strong>75만 줄짜리 코드를 단 11일 만에</strong> 다른 언어로 완전히 재작성했습니다. 기존 테스트의 99.8%가 그대로 통과됐어요. 이전엔 수개월이 걸렸을 작업입니다.</p>
+  </div>
+
+  <!-- 타임라인 -->
+  <div class="sec-label">📅 5월 업데이트 순서</div>
+
+  <ul class="tl-list">
+    <li class="tl-item">
+      <div class="tl-date">5월 8일</div>
+      <div class="tl-card">
+        <h4>🚀 Opus 4.7 출시 + 에이전트 대규모 업데이트</h4>
+        <p>SWE-Bench 87.6%, Dreaming·Multi-Agent·Outcomes 기능 추가, 개인용 앱 커넥터 7개 신규 추가</p>
+      </div>
+    </li>
+    <li class="tl-item">
+      <div class="tl-date">5월 11일</div>
+      <div class="tl-card">
+        <h4>🗂️ Claude Code — Agent View 출시</h4>
+        <p>여러 AI 세션을 하나의 화면에서 관리하는 멀티 세션 뷰 추가</p>
+      </div>
+    </li>
+    <li class="tl-item">
+      <div class="tl-date">5월 26~27일</div>
+      <div class="tl-card">
+        <h4>🔌 자동 플러그인 로딩 + Auto Mode 클라우드 확장</h4>
+        <p>AWS·Google·Microsoft 클라우드에서도 Auto Mode 사용 가능</p>
+      </div>
+    </li>
+    <li class="tl-item">
+      <div class="tl-date">5월 28일</div>
+      <div class="tl-card">
+        <h4>🏆 Opus 4.8 + Dynamic Workflows + Effort Control 출시</h4>
+        <p>5월 최고 업데이트! 정직성 강화, 병렬 대규모 작업, 노력 조절 기능 동시 출시</p>
+      </div>
+    </li>
+  </ul>
+
+  <!-- 모델 비교 -->
+  <div class="sec-label">🤖 지금 쓸 수 있는 Claude 모델들</div>
+
+  <div class="model-grid">
+    <div class="model-row best">
+      <div class="model-emoji">🥇</div>
+      <div class="model-info">
+        <div class="model-name">Claude Opus 4.8 — 최신·최강</div>
+        <div class="model-desc">가장 똑똑하고 정직한 모델. 복잡한 작업에 최적. 5월 28일 출시.</div>
+      </div>
+      <span class="model-badge" style="background:var(--orange-light);color:var(--orange)">최신 출시</span>
+    </div>
+    <div class="model-row">
+      <div class="model-emoji">🥈</div>
+      <div class="model-info">
+        <div class="model-name">Claude Opus 4.7</div>
+        <div class="model-desc">코딩 성능 대폭 강화. 이미지 분석도 탁월.</div>
+      </div>
+      <span class="model-badge" style="background:var(--blue-light);color:var(--blue)">5월 8일 출시</span>
+    </div>
+    <div class="model-row">
+      <div class="model-emoji">⚡</div>
+      <div class="model-info">
+        <div class="model-name">Claude Sonnet 4.6</div>
+        <div class="model-desc">속도와 성능의 균형. 일상 업무에 딱 알맞아요.</div>
+      </div>
+      <span class="model-badge" style="background:var(--green-light);color:var(--green)">안정적 추천</span>
+    </div>
+    <div class="model-row">
+      <div class="model-emoji">🐦</div>
+      <div class="model-info">
+        <div class="model-name">Claude Haiku 4.5</div>
+        <div class="model-desc">가장 빠르고 가벼워요. 간단한 질문엔 이걸로!</div>
+      </div>
+      <span class="model-badge" style="background:var(--yellow-light);color:var(--yellow)">빠른 답변용</span>
+    </div>
+    <div class="model-row" style="border-color:#e9d5ff;background:#faf5ff">
+      <div class="model-emoji">🔐</div>
+      <div class="model-info">
+        <div class="model-name">Claude Mythos Preview</div>
+        <div class="model-desc">사이버보안 특화 최고 성능 모델. 일반에는 미공개.</div>
+      </div>
+      <span class="model-badge" style="background:var(--purple-light);color:var(--purple)">비공개 한정</span>
+    </div>
+  </div>
+
+  <!-- 새 커넥터 -->
+  <div class="sec-label">🔗 연결되는 앱이 늘었어요</div>
+
+  <div class="tip-box" style="background:#fffbeb;border-color:#fde68a">
+    <div class="tip-icon">🎉</div>
+    <div class="tip-body">
+      <div class="tip-title" style="color:#d97706">5월 8일, 7개 일상 앱이 새로 연결됐습니다!</div>
+      <p style="color:#92400e">이제 Claude에서 음악 틀기, 택시 부르기, 세금 신고, 하이킹 코스 찾기, 장보기, 오디오북, 여행 리뷰까지 한 번에!</p>
+    </div>
+  </div>
+
+  <div class="pill-wrap" style="margin-bottom:1.2rem">
+    <span class="pill pill-new">🎵 Spotify</span>
+    <span class="pill pill-new">🚗 Uber</span>
+    <span class="pill pill-new">🧾 TurboTax</span>
+    <span class="pill pill-new">🥾 AllTrails</span>
+    <span class="pill pill-new">🛒 Instacart</span>
+    <span class="pill pill-new">🎧 Audible</span>
+    <span class="pill pill-new">✈️ TripAdvisor</span>
+  </div>
+
+  <p style="font-size:0.82rem;color:var(--text3);margin-bottom:0.5rem">기존에도 쓸 수 있었던 앱들:</p>
+  <div class="pill-wrap">
+    <span class="pill">📧 Gmail</span>
+    <span class="pill">📅 Google Calendar</span>
+    <span class="pill">📁 Google Drive</span>
+    <span class="pill">📝 Notion</span>
+    <span class="pill">💻 GitHub</span>
+    <span class="pill">📋 Linear</span>
+  </div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <p>📚 출처: <strong>anthropic.com</strong> · <strong>releasebot.io</strong> · <strong>claude.com/blog</strong></p>
+  <p style="margin-top:0.4rem">목회AI연구소 (MIRACLE) · 형진 · 2026년 6월 1일 정리</p>
+</footer>
+
+</body>
+</html>

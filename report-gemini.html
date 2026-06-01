@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini 5월 업데이트 갤러리</title>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --bg-color: #f8f9fa;
+            --text-main: #202124;
+            --text-sub: #5f6368;
+            --border: #e0e0e0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .dashboard {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 650px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 24px;
+        }
+        
+        /* 탭 버튼 스타일 */
+        .tab-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: #f1f3f4;
+            padding: 6px;
+            border-radius: 12px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .tab-btn:hover {
+            background: rgba(26, 115, 232, 0.05);
+            color: var(--primary);
+        }
+        .tab-btn.active {
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        /* 콘텐츠 섹션 스타일 */
+        .section-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .section-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 시각 자료 (이미지/도표 대체 UI) */
+        .visual-box {
+            background: linear-gradient(135deg, #e8f0fe 0%, #f1f3f4 100%);
+            border-radius: 16px;
+            height: 200px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        
+        /* 커스텀 그래픽 요소 */
+        .graphic-icon { font-size: 64px; margin-bottom: 10px; }
+        .chart-bar-container {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            height: 100px;
+        }
+        .chart-bar {
+            width: 40px;
+            background: var(--primary);
+            border-radius: 6px 6px 0 0;
+            animation: growUp 0.8s ease-out forwards;
+            transform-origin: bottom;
+        }
+        @keyframes growUp {
+            from { transform: scaleY(0); }
+            to { transform: scaleY(1); }
+        }
+        
+        /* 텍스트 영역 */
+        h2 { font-size: 20px; margin: 0 0 12px 0; display: flex; align-items: center; gap: 8px; }
+        .badge {
+            background: #e8f0fe; color: var(--primary); font-size: 12px;
+            padding: 4px 10px; border-radius: 20px; font-weight: bold;
+        }
+        p { font-size: 15px; color: #444; word-break: keep-all; margin-bottom: 16px; }
+        ul { padding-left: 20px; color: var(--text-sub); font-size: 14.5px; }
+        li { margin-bottom: 8px; }
+    
+  /* ── BACK NAV HEADER ── */
+  .back-nav {
+    position: sticky;
+    top: 0;
+    z-index: 99999;
+    background: rgba(20, 33, 61, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.8rem 1.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .back-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .back-to-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+  }
+  .back-to-main:hover {
+    opacity: 0.8;
+  }
+  .back-nav-title {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    font-weight: 700;
+  }
+  @media(max-width: 600px) {
+    .back-nav-title { display: none; }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="back-nav">
+  <div class="back-nav-inner">
+    <a href="index.html" class="back-to-main">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" style="vertical-align: middle;">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span style="vertical-align: middle;">메인 홈으로 돌아가기</span>
+    </a>
+    <span class="back-nav-title">Gemini 5월 업데이트 갤러리</span>
+  </div>
+</header>
+
+
+<div class="dashboard">
+    <h1>🚀 Gemini 업데이트 갤러리</h1>
+
+    <div class="tab-container">
+        <button class="tab-btn active" onclick="switchTab('omni')">🎬 Omni</button>
+        <button class="tab-btn" onclick="switchTab('flash')">⚡ 3.5 Flash</button>
+        <button class="tab-btn" onclick="switchTab('live')">💬 Live</button>
+    </div>
+
+    <div id="omni" class="section-content active">
+        <div class="visual-box">
+            <div class="graphic-icon">👤✨🎬</div>
+            <div style="font-weight: bold; color: var(--primary);">나만의 AI 아바타 영상 스튜디오</div>
+        </div>
+        <h2>나를 닮은 아바타로 영상 뚝딱! <span class="badge">Gemini Omni</span></h2>
+        <p>말 한마디로 고품질 동영상을 제작하는 놀라운 기능입니다. 나와 똑같은 모습과 목소리를 가진 <strong>'맞춤형 AI 아바타'</strong>를 생성해 영상에 직접 출연시켜 보세요.</p>
+        <ul>
+            <li>채팅하듯 대화하며 영상의 세세한 부분까지 편집 가능</li>
+            <li>내가 가진 사진/영상이나 템플릿을 활용해 자유롭게 제작</li>
+        </ul>
+    </div>
+
+    <div id="flash" class="section-content">
+        <div class="visual-box">
+            <div class="chart-bar-container">
+                <div class="chart-bar" style="height: 30%; background:#9aa0a6;"></div>
+                <div class="chart-bar" style="height: 50%; background:#8ab4f8;"></div>
+                <div class="chart-bar" style="height: 100%; background:#1a73e8;"></div>
+            </div>
+            <div style="margin-top: 16px; font-weight: bold; color: var(--primary);">압도적인 처리 속도 향상</div>
+        </div>
+        <h2>번쩍하는 속도, 깊이 있는 생각 <span class="badge">3.5 Flash</span></h2>
+        <p>기다림의 미학은 끝났습니다. 여러 개의 긴 문서를 순식간에 분석하고 아이디어를 바로 코드로 구현하는 <strong>다단계 프로젝트에 최적화</strong>된 초고속 모델입니다.</p>
+        <ul>
+            <li>복잡한 멀티태스킹과 빠른 프로토타입 제작에 완벽한 성능</li>
+            <li>상단 메뉴에서 '3.5 Flash'를 선택해 즉각적으로 전환 가능</li>
+        </ul>
+    </div>
+
+    <div id="live" class="section-content">
+        <div class="visual-box" style="flex-direction: row; gap: 20px;">
+            <div style="background: white; padding: 15px; border-radius: 15px 15px 15px 0; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">오늘 날씨 어때? 🌤️</div>
+            <div style="background: var(--primary); color: white; padding: 15px; border-radius: 15px 15px 0 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">화면에 지도를 띄워드릴게요! 🗺️</div>
+        </div>
+        <h2>대화 중에 스르륵, 완벽한 연결 <span class="badge">Live 채팅 통합</span></h2>
+        <p>키보드로 치다가 말로 하고 싶을 때, 언제든 자연스럽게 넘나드세요. <strong>음성 모드와 텍스트가 하나로 통합</strong>되어 진짜 비서와 대화하는 듯한 경험을 제공합니다.</p>
+        <ul>
+            <li>대화 맥락에 맞춰 실시간 지도나 날씨 카드를 화면에 즉시 팝업</li>
+            <li>다른 앱들과 직접 연결되어 제품 비교, 이메일 확인 등을 알아서 처리</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+    function switchTab(tabId) {
+        // 모든 버튼의 active 클래스 제거
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+
+        // 모든 섹션 숨기기
+        const sections = document.querySelectorAll('.section-content');
+        sections.forEach(sec => sec.classList.remove('active'));
+
+        // 클릭된 탭과 섹션 활성화
+        const targetBtn = event.currentTarget;
+        const targetSection = document.getElementById(tabId);
+        
+        targetBtn.classList.add('active');
+        targetSection.classList.add('active');
+    }
+</script>
+
+</body>
+</html>

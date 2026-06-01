@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026년 5월 GPT / ChatGPT 주요 업데이트 정리</title>
+  <style>
+    :root {
+      --bg: #f7f3ea;
+      --card: #ffffff;
+      --navy: #17233c;
+      --muted: #667085;
+      --green: #6f8f7a;
+      --gold: #c89b3c;
+      --line: #e8dfcf;
+      --soft: #f1eadc;
+      --danger: #9b3b3b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.65;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f4ead8 100%);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 48px;
+      box-shadow: 0 20px 50px rgba(23, 35, 60, 0.08);
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(111, 143, 122, 0.12);
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.15;
+      margin: 0 0 18px;
+      letter-spacing: -0.04em;
+    }
+
+    .subtitle {
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 780px;
+      margin: 0;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(23, 35, 60, 0.05);
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 26px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .summary-card span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 36px;
+      margin-top: 28px;
+      box-shadow: 0 12px 36px rgba(23, 35, 60, 0.06);
+    }
+
+    .section h2 {
+      font-size: 28px;
+      margin: 0 0 10px;
+      letter-spacing: -0.03em;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin: 0 0 28px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 22px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #fffdf9;
+    }
+
+    .date {
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .item h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      letter-spacing: -0.02em;
+    }
+
+    .item p {
+      margin: 0 0 12px;
+      color: #344054;
+    }
+
+    .tag-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .highlight {
+      border-left: 5px solid var(--green);
+      background: #f7faf6;
+      padding: 18px 20px;
+      border-radius: 18px;
+      margin-top: 22px;
+    }
+
+    .warning {
+      border-left: 5px solid var(--danger);
+      background: #fff7f6;
+      padding: 18px 20px;
+      border-radius: 18px;
+      margin-top: 22px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .mini-card {
+      background: #fffdf9;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .mini-card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .mini-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .use-case {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .use-box {
+      background: #f9f5ec;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .use-box h3 {
+      margin-top: 0;
+      font-size: 19px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 10px 0 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .footer {
+      margin-top: 36px;
+      padding: 24px;
+      border-radius: 22px;
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .footer p {
+      margin: 0;
+      color: #d0d5dd;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        padding: 34px 24px;
+      }
+
+      .summary-grid,
+      .cards,
+      .use-case {
+        grid-template-columns: 1fr;
+      }
+
+      .item {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+  /* ── BACK NAV HEADER ── */
+  .back-nav {
+    position: sticky;
+    top: 0;
+    z-index: 99999;
+    background: rgba(20, 33, 61, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.8rem 1.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .back-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .back-to-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+  }
+  .back-to-main:hover {
+    opacity: 0.8;
+  }
+  .back-nav-title {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    font-weight: 700;
+  }
+  @media(max-width: 600px) {
+    .back-nav-title { display: none; }
+  }
+
+</style>
+</head>
+
+<body>
+
+<header class="back-nav">
+  <div class="back-nav-inner">
+    <a href="index.html" class="back-to-main">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" style="vertical-align: middle;">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span style="vertical-align: middle;">메인 홈으로 돌아가기</span>
+    </a>
+    <span class="back-nav-title">GPT 5월 주요 업데이트 정리</span>
+  </div>
+</header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">OpenAI / ChatGPT Update Brief</div>
+      <h1>2026년 5월 GPT 관련 주요 업데이트 정리</h1>
+      <p class="subtitle">
+        2026년 5월 OpenAI는 GPT-5.5 Instant, 메모리 소스, Excel·Google Sheets용 ChatGPT,
+        Codex 원격 작업, Workspace Agents, 개인 금융 경험 등 생산성과 개인화 중심의 업데이트를 집중적으로 발표했다.
+      </p>
+    </section>
+
+    <section class="summary-grid" aria-label="핵심 요약">
+      <div class="summary-card">
+        <strong>GPT-5.5</strong>
+        <span>기본 모델 고도화 및 응답 품질 개선</span>
+      </div>
+      <div class="summary-card">
+        <strong>Memory</strong>
+        <span>과거 대화·파일·Gmail 기반 개인화 강화</span>
+      </div>
+      <div class="summary-card">
+        <strong>Codex</strong>
+        <span>모바일 원격 접속, Goal mode, Appshots 확장</span>
+      </div>
+      <div class="summary-card">
+        <strong>Agents</strong>
+        <span>Business·Enterprise·Edu 워크스페이스 자동화 강화</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>1. 5월 업데이트 핵심 흐름</h2>
+      <p class="section-desc">
+        5월 업데이트의 방향은 단순한 모델 성능 향상을 넘어, 실제 업무 환경에서 ChatGPT가 더 오래 기억하고,
+        더 정확히 판단하며, 문서·코딩·스프레드시트·조직 업무까지 이어서 처리하도록 만드는 데 있다.
+      </p>
+
+      <div class="cards">
+        <div class="mini-card">
+          <h3>개인화 강화</h3>
+          <p>
+            ChatGPT가 과거 대화, 저장된 메모리, 파일, 연결된 Gmail 정보를 더 잘 활용해 사용자의 맥락에 맞는 답변을 제공한다.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h3>업무 자동화 강화</h3>
+          <p>
+            Codex와 Workspace Agents를 통해 코드 작업, 앱 연결, 조직 워크플로 자동화가 더 강력해졌다.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h3>실무 도구 통합</h3>
+          <p>
+            Excel, Google Sheets, Microsoft Teams, GitHub Enterprise, Snowflake, Databricks 등 실무 도구와의 연결성이 확대되었다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>2. 날짜별 주요 업데이트</h2>
+      <p class="section-desc">
+        아래 내용은 2026년 5월 공식 릴리스 노트 기준으로 정리한 타임라인이다.
+      </p>
+
+      <div class="timeline">
+        <article class="item">
+          <div class="date">5월 5일</div>
+          <div>
+            <h3>GPT-5.5 Instant가 ChatGPT 기본 모델로 배포</h3>
+            <p>
+              GPT-5.5 Instant는 GPT-5.3 Instant를 대체하는 새로운 기본 모델로 발표되었다.
+              정확성, 명료성, 간결성, 이미지 이해, STEM 질문, 웹 검색 판단 능력이 개선되었다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">GPT-5.5 Instant</span>
+              <span class="tag">기본 모델</span>
+              <span class="tag">정확성 향상</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 5일</div>
+          <div>
+            <h3>Memory Sources와 개인화 응답 강화</h3>
+            <p>
+              Plus와 Pro 사용자를 중심으로 ChatGPT가 과거 대화, 저장된 메모리, 파일, 연결된 Gmail 앱의 맥락을 더 잘 활용하도록 개선되었다.
+              사용자는 어떤 정보가 답변 개인화에 사용되었는지 Sources 아이콘을 통해 확인하고 수정할 수 있다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">Memory Sources</span>
+              <span class="tag">개인화</span>
+              <span class="tag">Gmail 연결</span>
+              <span class="tag">파일 맥락</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 5일</div>
+          <div>
+            <h3>Excel 및 Google Sheets용 ChatGPT 출시</h3>
+            <p>
+              ChatGPT가 Microsoft Excel과 Google Sheets 사이드바 안에서 작동할 수 있게 되었다.
+              사용자는 스프레드시트 작성, 정리, 수식 검토, 다중 탭 파일 이해, 예산표와 시나리오 작업 등에 ChatGPT를 활용할 수 있다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">Excel</span>
+              <span class="tag">Google Sheets</span>
+              <span class="tag">스프레드시트 자동화</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 6일</div>
+          <div>
+            <h3>ChatGPT 모델 선택이 더 쉬워짐</h3>
+            <p>
+              메시지를 작성하는 컴포저 영역에서 모델을 더 쉽게 선택할 수 있도록 모델 선택 UX가 개선되었다.
+              Thinking 또는 Pro 모델을 사용할 때 thinking effort 수준도 모델 선택기에서 조정할 수 있게 되었다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">모델 선택</span>
+              <span class="tag">Thinking effort</span>
+              <span class="tag">사용성 개선</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 6일</div>
+          <div>
+            <h3>Enterprise용 Intune ChatGPT 앱 추가</h3>
+            <p>
+              Microsoft Intune 및 Entra 기반 모바일 보안 관리를 사용하는 Enterprise 조직을 위해 iOS 및 iPadOS용 Intune ChatGPT 앱이 추가되었다.
+              기업 IT 팀은 모바일 ChatGPT 사용에 앱 보호 정책과 조건부 액세스 정책을 적용할 수 있다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">Enterprise</span>
+              <span class="tag">Intune</span>
+              <span class="tag">모바일 보안</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 7일</div>
+          <div>
+            <h3>EKM 적용 Enterprise 워크스페이스에서 Workspace Agents 지원</h3>
+            <p>
+              Enterprise Key Management가 적용된 Enterprise 워크스페이스에서도 Workspace Agents를 사용할 수 있게 되었다.
+              조직은 앱, 파일, 스킬, 맞춤 MCP 서버, Slack 채널 등을 연결해 반복 가능한 업무 에이전트를 구성할 수 있다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">Workspace Agents</span>
+              <span class="tag">EKM</span>
+              <span class="tag">Enterprise 보안</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 14일</div>
+          <div>
+            <h3>ChatGPT 모바일 앱에서 Codex 원격 접속 지원</h3>
+            <p>
+              Codex가 연결된 Mac 호스트에서 계속 작업하는 동안, 사용자는 ChatGPT 모바일 앱으로 작업 상태를 확인하고,
+              질문에 답하고, 승인하고, 방향을 바꾸고, 결과를 검토할 수 있게 되었다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">Codex</span>
+              <span class="tag">모바일 원격 접속</span>
+              <span class="tag">장기 작업</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 14일</div>
+          <div>
+            <h3>Codex 자동화용 액세스 토큰 추가</h3>
+            <p>
+              Enterprise 워크스페이스에서는 브라우저 로그인 없이 신뢰할 수 있는 비대화형 로컬 워크플로를 실행할 수 있도록
+              Codex 액세스 토큰을 사용할 수 있게 되었다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">Access Token</span>
+              <span class="tag">자동화</span>
+              <span class="tag">CI / Scheduler</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 15일</div>
+          <div>
+            <h3>ChatGPT 개인 금융 경험 출시</h3>
+            <p>
+              미국 Pro 사용자를 대상으로 개인 금융 계정을 안전하게 연결하고, 지출, 청구서, 구독, 순자산, 투자 정보를 한곳에서 확인하는 기능이 점진적으로 배포되었다.
+              단, ChatGPT는 금융 조언자나 투자·세무·법률 전문가를 대체하지 않으며, 돈을 이동하거나 거래를 실행하지 않는다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">Personal Finance</span>
+              <span class="tag">Plaid 연결</span>
+              <span class="tag">미국 Pro 사용자</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 15일</div>
+          <div>
+            <h3>Enterprise / Edu용 Microsoft Teams 동기화 앱</h3>
+            <p>
+              해당 Enterprise 및 Edu 워크스페이스에서 관리자 관리형 Microsoft Teams 동기화 앱이 제공되었다.
+              관리자는 워크스페이스 단위로 Teams를 연결해, 사용자가 이미 접근 권한을 가진 Teams 메시지와 대화 메타데이터를 ChatGPT가 참조하도록 설정할 수 있다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">Microsoft Teams</span>
+              <span class="tag">관리자 동기화</span>
+              <span class="tag">Enterprise / Edu</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 18일</div>
+          <div>
+            <h3>Apps Directory 및 앱 생성 흐름에서 베타 레이블 제거</h3>
+            <p>
+              ChatGPT 웹과 데스크톱의 Apps Directory 및 새 앱 생성 흐름에서 베타 레이블이 제거되었다.
+              기능 자체의 큰 변경이라기보다, 앱 디렉터리와 앱 생성 경험이 더 정식 기능에 가까워졌다는 의미의 표시 변경이다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">Apps Directory</span>
+              <span class="tag">앱 생성</span>
+              <span class="tag">베타 레이블 제거</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 21일</div>
+          <div>
+            <h3>Codex 업데이트: Appshots, Goal Mode, 브라우저 개선</h3>
+            <p>
+              Codex는 더 긴 작업을 처리하기 위해 Appshots, Goal mode, 브라우저 주석, Locked computer use, 브라우저 사용성 개선 등을 추가했다.
+              사용자는 작업 목표와 성공 기준을 정의하고, Codex가 그 목표를 향해 더 오래 작업하도록 할 수 있다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">Appshots</span>
+              <span class="tag">Goal Mode</span>
+              <span class="tag">Browser Annotations</span>
+              <span class="tag">Locked Computer Use</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 21일</div>
+          <div>
+            <h3>Business용 Codex 공유 플러그인 및 분석 강화</h3>
+            <p>
+              ChatGPT Business 사용자는 Codex 앱에서 로컬로 만든 플러그인을 워크스페이스 멤버와 공유할 수 있게 되었고,
+              글로벌 관리자 콘솔에서는 Codex 활성 사용자, 크레딧, 토큰, 스레드, 플러그인 사용량, 모델 사용량 등의 분석을 확인할 수 있게 되었다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">Business</span>
+              <span class="tag">Plugin Sharing</span>
+              <span class="tag">Codex Analytics</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 28일</div>
+          <div>
+            <h3>GPT-5.5 Instant 응답 스타일 업데이트</h3>
+            <p>
+              GPT-5.5 Instant는 읽기 쉬움, 자연스러운 대화 흐름, 실용 작업에서의 적절한 답변 길이, 불필요하게 긴 목록형 응답 감소를 목표로 다시 업데이트되었다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">응답 품질</span>
+              <span class="tag">자연스러운 대화</span>
+              <span class="tag">과도한 장문 감소</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 28일</div>
+          <div>
+            <h3>GPT-5.5 Instant / Thinking에서 Canvas 미지원</h3>
+            <p>
+              이 업데이트와 함께 GPT-5.5 Instant 및 GPT-5.5 Thinking에서는 Canvas가 더 이상 제공되지 않는다.
+              글쓰기와 코딩 기능은 채팅 응답 안의 writing blocks와 code blocks로 직접 지원된다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">Canvas 변경</span>
+              <span class="tag">Writing Blocks</span>
+              <span class="tag">Code Blocks</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 28일</div>
+          <div>
+            <h3>OpenAI o3 및 GPT-4.5 종료 일정 발표</h3>
+            <p>
+              ChatGPT에서 사용량이 제한적인 구형 모델을 정리하기 위해 OpenAI o3는 2026년 8월 26일,
+              GPT-4.5는 2026년 6월 27일 종료될 예정이라고 발표되었다.
+              이 변경은 ChatGPT에만 적용되며 API 변경은 없다고 안내되었다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">모델 종료</span>
+              <span class="tag">o3</span>
+              <span class="tag">GPT-4.5</span>
+              <span class="tag">ChatGPT 한정</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 28일</div>
+          <div>
+            <h3>Business용 앱 템플릿 확장</h3>
+            <p>
+              Business 워크스페이스 관리자와 소유자는 GitHub Enterprise, Snowflake, Databricks용 앱 템플릿을 사용해
+              워크스페이스 전용 앱을 구성할 수 있게 되었다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">GitHub Enterprise</span>
+              <span class="tag">Snowflake</span>
+              <span class="tag">Databricks</span>
+              <span class="tag">App Templates</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 29일</div>
+          <div>
+            <h3>Business용 Codex Windows Computer Use 지원</h3>
+            <p>
+              Codex가 Windows 앱에서 Computer Use를 지원하게 되었다.
+              Business 사용자는 Codex가 Windows 애플리케이션을 보고, 클릭하고, 입력하도록 할 수 있으며,
+              iOS, Android, Mac에서도 Windows 작업 흐름을 이어서 확인하고 조정할 수 있다.
+            </p>
+            <div class="tag-wrap">
+              <span class="tag">Windows Computer Use</span>
+              <span class="tag">Codex Profiles</span>
+              <span class="tag">Business</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>3. 목회·콘텐츠·교육 현장에서의 활용 포인트</h2>
+      <p class="section-desc">
+        이번 5월 업데이트는 단순한 AI 성능 개선보다, 실제 사용자가 반복 작업을 줄이고,
+        맥락을 유지하며, 문서·이미지·스프레드시트·코딩·조직 업무를 연결하는 방향으로 확장되었다.
+      </p>
+
+      <div class="use-case">
+        <div class="use-box">
+          <h3>목회자 / 교회 사역자 활용</h3>
+          <ul>
+            <li>메모리 소스를 활용해 이전 설교 기획, 교회 비전, 사역 방향을 이어서 작업</li>
+            <li>Excel / Sheets용 ChatGPT로 출석표, 예산표, 사역 일정표, 교육 신청자 명단 정리</li>
+            <li>GPT-5.5 Instant의 간결한 응답을 활용해 카드뉴스 문구, 공지문, 설교 요약 품질 향상</li>
+            <li>Workspace Agents를 활용해 반복되는 행정·보고·자료 정리 흐름 자동화 가능</li>
+          </ul>
+        </div>
+
+        <div class="use-box">
+          <h3>AI 강사 / 콘텐츠 제작자 활용</h3>
+          <ul>
+            <li>GPT-5.5 Instant의 향상된 정확성과 간결성을 교육용 자료 제작에 활용</li>
+            <li>Codex의 Goal mode와 Appshots를 활용해 웹페이지, 앱, 랜딩페이지 제작 흐름 개선</li>
+            <li>스프레드시트 연동으로 수강생 관리, 콘텐츠 캘린더, 수익 실험표 제작 가능</li>
+            <li>메모리 소스를 확인하며 사용자 맞춤형 GPTS와 교육 에이전트 설계 가능</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="highlight">
+        <strong>핵심 해석:</strong>
+        2026년 5월 업데이트는 “더 똑똑한 챗봇”을 넘어 “사용자의 맥락을 기억하고, 여러 도구를 연결하며,
+        실제 업무를 지속적으로 수행하는 AI 작업 환경”으로 ChatGPT가 이동하고 있음을 보여준다.
+      </div>
+
+      <div class="warning">
+        <strong>주의할 점:</strong>
+        일부 기능은 Pro, Business, Enterprise, Edu, 미국 사용자, 특정 지역 또는 점진적 배포 대상에만 제공될 수 있다.
+        따라서 실제 사용 가능 여부는 계정 플랜, 지역, 워크스페이스 설정에 따라 달라질 수 있다.
+      </div>
+    </section>
+
+    <section class="footer">
+      <p>
+        정리 기준: 2026년 5월 OpenAI / ChatGPT 공식 릴리스 노트 및 제품 발표 자료.
+        이 문서는 블로그, 강의자료, 카드뉴스 원고, 사역자 대상 AI 업데이트 브리핑의 기초 자료로 사용할 수 있다.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

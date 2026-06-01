@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026년 5월 AI 업데이트와 6월 활용 전략</title>
+  <style>
+    :root {
+      --bg: #f7f2e8;
+      --paper: #fffdf8;
+      --card: #ffffff;
+      --navy: #14213d;
+      --muted: #667085;
+      --line: #e8ddca;
+      --gold: #c89b3c;
+      --green: #6f8f7a;
+      --blue: #4361ee;
+      --purple: #7c3aed;
+      --rose: #c2410c;
+      --soft-gold: #f7ead0;
+      --soft-green: #edf5ee;
+      --soft-blue: #eef4ff;
+      --soft-purple: #f3efff;
+      --dark: #101828;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.68;
+      word-break: keep-all;
+    }
+
+    .page {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 54px 24px 80px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 82% 18%, rgba(200,155,60,0.28), transparent 28%),
+        radial-gradient(circle at 14% 82%, rgba(111,143,122,0.18), transparent 34%),
+        linear-gradient(135deg, #ffffff 0%, #f3ead9 100%);
+      padding: 54px;
+      box-shadow: 0 24px 70px rgba(20,33,61,0.09);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(111,143,122,0.14);
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.13;
+      letter-spacing: -0.05em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #344054;
+      font-size: 19px;
+      max-width: 760px;
+    }
+
+    .hero-visual {
+      background: rgba(255,255,255,0.74);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 24px;
+      box-shadow: 0 16px 45px rgba(20,33,61,0.08);
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .meta {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin: 30px 0;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 12px 34px rgba(20,33,61,0.06);
+      min-height: 160px;
+    }
+
+    .summary-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      font-size: 23px;
+      background: var(--soft-gold);
+    }
+
+    .summary-card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .summary-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: 40px;
+      margin-top: 28px;
+      box-shadow: 0 16px 46px rgba(20,33,61,0.06);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 31px;
+      line-height: 1.28;
+      letter-spacing: -0.04em;
+    }
+
+    .section-desc {
+      margin: 0 0 28px;
+      max-width: 960px;
+      color: var(--muted);
+    }
+
+    .diagram-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 26px;
+      margin-top: 24px;
+      overflow: hidden;
+    }
+
+    .diagram-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .diagram-title h3 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f0eadc;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .flow svg,
+    .matrix svg,
+    .radar svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 22px;
+      padding: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+    }
+
+    .date {
+      font-weight: 900;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .item h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      letter-spacing: -0.025em;
+    }
+
+    .item p {
+      margin: 0;
+      color: #344054;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 800;
+      background: #f0eadc;
+      color: var(--navy);
+    }
+
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .visual-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      overflow: hidden;
+    }
+
+    .mock-image {
+      height: 190px;
+      position: relative;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,0.9), transparent 16%),
+        linear-gradient(135deg, #25314f 0%, #6f8f7a 52%, #f1d08a 100%);
+    }
+
+    .mock-image.video {
+      background:
+        radial-gradient(circle at 72% 30%, rgba(255,255,255,0.75), transparent 18%),
+        linear-gradient(135deg, #111827 0%, #4361ee 55%, #7c3aed 100%);
+    }
+
+    .mock-image.image {
+      background:
+        radial-gradient(circle at 34% 28%, rgba(255,255,255,0.95), transparent 18%),
+        linear-gradient(135deg, #fef3c7 0%, #f5a65b 46%, #6f8f7a 100%);
+    }
+
+    .mock-image.code {
+      background:
+        radial-gradient(circle at 74% 32%, rgba(255,255,255,0.65), transparent 17%),
+        linear-gradient(135deg, #111827 0%, #0f766e 54%, #22c55e 100%);
+    }
+
+    .mock-image::before {
+      content: "";
+      position: absolute;
+      inset: 28px;
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: 22px;
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(4px);
+    }
+
+    .mock-image::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 28px;
+      bottom: 24px;
+      right: 28px;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .visual-body {
+      padding: 22px;
+    }
+
+    .visual-body h3 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      letter-spacing: -0.03em;
+    }
+
+    .visual-body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .tool-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--paper);
+    }
+
+    .tool-table th,
+    .tool-table td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 15px;
+    }
+
+    .tool-table th {
+      background: #f2eadb;
+      color: var(--navy);
+      font-weight: 900;
+    }
+
+    .tool-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tool-table td {
+      color: #344054;
+    }
+
+    .use-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .use-card {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--paper);
+      padding: 24px;
+    }
+
+    .use-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      letter-spacing: -0.025em;
+    }
+
+    .use-card p {
+      margin: 0;
+      color: #344054;
+      font-size: 15px;
+    }
+
+    .prompt-box {
+      background: #101828;
+      color: #f2f4f7;
+      border-radius: 24px;
+      padding: 24px;
+      margin-top: 22px;
+      overflow-x: auto;
+      font-size: 14px;
+    }
+
+    .prompt-box pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: "D2Coding", "JetBrains Mono", Consolas, monospace;
+    }
+
+    .alert {
+      border-left: 6px solid var(--gold);
+      background: #fff8e8;
+      padding: 20px 22px;
+      border-radius: 20px;
+      margin-top: 24px;
+      color: #344054;
+    }
+
+    .footer {
+      margin-top: 30px;
+      padding: 30px;
+      border-radius: 28px;
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .footer p {
+      color: #d0d5dd;
+      margin: 0;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        padding: 34px 24px;
+      }
+
+      .hero-inner,
+      .summary-grid,
+      .visual-grid,
+      .use-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .item {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 28px 22px;
+      }
+
+      .tool-table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  
+  /* ── BACK NAV HEADER ── */
+  .back-nav {
+    position: sticky;
+    top: 0;
+    z-index: 99999;
+    background: rgba(20, 33, 61, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.8rem 1.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .back-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .back-to-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+  }
+  .back-to-main:hover {
+    opacity: 0.8;
+  }
+  .back-nav-title {
+    font-size: 0.85rem;
+    color: #a0aec0;
+    font-weight: 700;
+  }
+  @media(max-width: 600px) {
+    .back-nav-title { display: none; }
+  }
+
+</style>
+</head>
+
+<body>
+
+<header class="back-nav">
+  <div class="back-nav-inner">
+    <a href="index.html" class="back-to-main">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" style="vertical-align: middle;">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span style="vertical-align: middle;">메인 홈으로 돌아가기</span>
+    </a>
+    <span class="back-nav-title">5월 AI 업데이트와 6월 활용 전략</span>
+  </div>
+</header>
+
+  <main class="page">
+
+    <header class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">AI UPDATE MAP · 2026 MAY / JUNE</div>
+          <h1>GPT · Gemini · Claude 중심 5월 AI 업데이트와 6월 활용 전략</h1>
+          <p class="subtitle">
+            영상, 이미지, 코딩, 에이전트 AI까지 한눈에 이해할 수 있도록
+            업데이트 요약, 도식, 도표, 실무 활용법을 통합 정리했다.
+          </p>
+          <div class="meta">
+            기준일: 2026년 6월 1일. 6월 내용은 월초 기준으로 공식 확인된 전환 일정, 종료 일정, 예고된 적용 흐름을 중심으로 정리했다.
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="AI 생태계 요약 도식">
+          <svg viewBox="0 0 560 420" role="img">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#14213d"/>
+                <stop offset="55%" stop-color="#6f8f7a"/>
+                <stop offset="100%" stop-color="#c89b3c"/>
+              </linearGradient>
+              <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#14213d" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+
+            <rect x="10" y="10" width="540" height="400" rx="34" fill="#fffdf8" stroke="#e8ddca"/>
+            <circle cx="280" cy="210" r="70" fill="url(#g1)" filter="url(#shadow)"/>
+            <text x="280" y="202" text-anchor="middle" fill="#fff" font-size="24" font-weight="900">AI</text>
+            <text x="280" y="232" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">WORKFLOW</text>
+
+            <g filter="url(#shadow)">
+              <rect x="54" y="66" width="138" height="66" rx="20" fill="#eef4ff" stroke="#c7d7fe"/>
+              <text x="123" y="94" text-anchor="middle" fill="#14213d" font-size="17" font-weight="900">GPT</text>
+              <text x="123" y="116" text-anchor="middle" fill="#667085" font-size="12">문서 · 코딩 · 기억</text>
+
+              <rect x="368" y="66" width="138" height="66" rx="20" fill="#edf5ee" stroke="#cce3d0"/>
+              <text x="437" y="94" text-anchor="middle" fill="#14213d" font-size="17" font-weight="900">Gemini</text>
+              <text x="437" y="116" text-anchor="middle" fill="#667085" font-size="12">검색 · 워크스페이스</text>
+
+              <rect x="54" y="288" width="138" height="66" rx="20" fill="#f3efff" stroke="#d7c8ff"/>
+              <text x="123" y="316" text-anchor="middle" fill="#14213d" font-size="17" font-weight="900">Claude</text>
+              <text x="123" y="338" text-anchor="middle" fill="#667085" font-size="12">장문 · 코드 · 에이전트</text>
+
+              <rect x="368" y="288" width="138" height="66" rx="20" fill="#fff4e5" stroke="#f5d7a6"/>
+              <text x="437" y="316" text-anchor="middle" fill="#14213d" font-size="17" font-weight="900">Creative AI</text>
+              <text x="437" y="338" text-anchor="middle" fill="#667085" font-size="12">영상 · 이미지 · 편집</text>
+            </g>
+
+            <line x1="193" y1="118" x2="230" y2="165" stroke="#c89b3c" stroke-width="5" stroke-linecap="round"/>
+            <line x1="367" y1="118" x2="330" y2="165" stroke="#c89b3c" stroke-width="5" stroke-linecap="round"/>
+            <line x1="193" y1="302" x2="230" y2="255" stroke="#c89b3c" stroke-width="5" stroke-linecap="round"/>
+            <line x1="367" y1="302" x2="330" y2="255" stroke="#c89b3c" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-icon">🧠</div>
+        <h3>GPT</h3>
+        <p>GPT-5.5, 메모리 소스, Codex, 파일 라이브러리 중심.</p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon">🔎</div>
+        <h3>Gemini</h3>
+        <p>검색, Workspace, Enterprise, 에이전트형 업무 확장.</p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon">📚</div>
+        <h3>Claude</h3>
+        <p>Opus 4.8, Claude Code, Dynamic Workflows 강화.</p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon">🎬</div>
+        <h3>영상 AI</h3>
+        <p>Runway Agent, Aleph 2.0, Edit Studio 중심.</p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon">🎨</div>
+        <h3>이미지 AI</h3>
+        <p>Midjourney V8.1, 객체 편집, 스타일 일관성 강화.</p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon">🤖</div>
+        <h3>Agent</h3>
+        <p>단순 응답에서 실제 작업 수행 구조로 이동.</p>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. 2026년 5월 AI 업데이트의 핵심 변화</h2>
+      <p class="section-desc">
+        5월 업데이트의 핵심은 “더 똑똑한 답변”이 아니라 “AI가 사용자의 목표를 이해하고 실제 결과물을 완성하는 작업형 구조”로 이동했다는 점이다.
+        문서, 이미지, 영상, 코드, 워크스페이스, 브라우저, 파일, 기억 기능이 하나의 작업 흐름 안에서 연결되기 시작했다.
+      </p>
+
+      <div class="diagram-box flow">
+        <div class="diagram-title">
+          <h3>AI 사용 방식 변화 도식</h3>
+          <span class="pill">Prompt → Workflow → Agent</span>
+        </div>
+
+        <svg viewBox="0 0 1100 330" role="img" aria-label="프롬프트형 AI에서 에이전트형 AI로 변화하는 도식">
+          <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#c89b3c" />
+            </marker>
+            <filter id="boxshadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#14213d" flood-opacity="0.12"/>
+            </filter>
+          </defs>
+
+          <rect x="20" y="30" width="300" height="230" rx="28" fill="#eef4ff" stroke="#c7d7fe" filter="url(#boxshadow)"/>
+          <text x="170" y="86" text-anchor="middle" font-size="28" font-weight="900" fill="#14213d">1단계</text>
+          <text x="170" y="124" text-anchor="middle" font-size="23" font-weight="900" fill="#14213d">프롬프트형 AI</text>
+          <text x="170" y="164" text-anchor="middle" font-size="16" fill="#667085">사용자가 질문</text>
+          <text x="170" y="192" text-anchor="middle" font-size="16" fill="#667085">AI가 답변 생성</text>
+          <text x="170" y="220" text-anchor="middle" font-size="16" fill="#667085">단발성 작업 중심</text>
+
+          <line x1="340" y1="145" x2="430" y2="145" stroke="#c89b3c" stroke-width="8" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+          <rect x="450" y="30" width="300" height="230" rx="28" fill="#edf5ee" stroke="#cce3d0" filter="url(#boxshadow)"/>
+          <text x="600" y="86" text-anchor="middle" font-size="28" font-weight="900" fill="#14213d">2단계</text>
+          <text x="600" y="124" text-anchor="middle" font-size="23" font-weight="900" fill="#14213d">워크플로형 AI</text>
+          <text x="600" y="164" text-anchor="middle" font-size="16" fill="#667085">파일·자료 분석</text>
+          <text x="600" y="192" text-anchor="middle" font-size="16" fill="#667085">이미지·문서·표 생성</text>
+          <text x="600" y="220" text-anchor="middle" font-size="16" fill="#667085">반복 작업 연결</text>
+
+          <line x1="770" y1="145" x2="860" y2="145" stroke="#c89b3c" stroke-width="8" stroke-linecap="round" marker-end="url(#arrow)"/>
+
+          <rect x="880" y="30" width="200" height="230" rx="28" fill="#fff4e5" stroke="#f5d7a6" filter="url(#boxshadow)"/>
+          <text x="980" y="86" text-anchor="middle" font-size="28" font-weight="900" fill="#14213d">3단계</text>
+          <text x="980" y="124" text-anchor="middle" font-size="23" font-weight="900" fill="#14213d">에이전트형</text>
+          <text x="980" y="164" text-anchor="middle" font-size="16" fill="#667085">목표 설정</text>
+          <text x="980" y="192" text-anchor="middle" font-size="16" fill="#667085">도구 실행</text>
+          <text x="980" y="220" text-anchor="middle" font-size="16" fill="#667085">결과 검수</text>
+
+          <rect x="280" y="286" width="540" height="34" rx="17" fill="#14213d"/>
+          <text x="550" y="309" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">
+            2026년 5월의 변화: AI는 답변 생성기에서 실제 업무 수행 파트너로 이동
+          </text>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. 도구별 5월 업데이트 핵심 요약</h2>
+      <p class="section-desc">
+        아래 표는 GPT, Gemini, Claude, 영상 AI, 이미지 AI, 코딩 AI, 에이전트 AI를 실무 활용 관점에서 비교한 것이다.
+      </p>
+
+      <table class="tool-table">
+        <thead>
+          <tr>
+            <th>영역</th>
+            <th>대표 업데이트</th>
+            <th>핵심 의미</th>
+            <th>바로 쓸 수 있는 활용법</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>GPT / OpenAI</strong></td>
+            <td>GPT-5.5 Instant, Memory Sources, File Library, Codex 확장</td>
+            <td>개인 맥락과 파일을 기억하며 작업을 이어가는 방향</td>
+            <td>설교문, 강의안, 카드뉴스, 코딩, 자료 정리, 이전 프로젝트 이어서 작업</td>
+          </tr>
+          <tr>
+            <td><strong>Gemini / Google</strong></td>
+            <td>Gemini 3.5 Flash, Gemini Enterprise, Workspace 연동</td>
+            <td>검색·문서·조직 데이터·에이전트 실행의 통합</td>
+            <td>Drive, Docs, Sheets, Gmail, Slack 자료 기반 보고서와 교육자료 생성</td>
+          </tr>
+          <tr>
+            <td><strong>Claude / Anthropic</strong></td>
+            <td>Claude Opus 4.8, Claude Code Dynamic Workflows</td>
+            <td>장문 사고, 코드 작업, 다중 단계 에이전트 실행 강화</td>
+            <td>대형 문서 분석, 장문 원고, 코드 리팩터링, 복잡한 프로젝트 설계</td>
+          </tr>
+          <tr>
+            <td><strong>영상 AI</strong></td>
+            <td>Runway Aleph 2.0, Edit Studio, Runway Agent</td>
+            <td>영상 생성에서 영상 편집·완성형 제작으로 이동</td>
+            <td>홍보 영상, 쇼츠, 제품 광고, 사역 소개 영상, 강의 예고편 제작</td>
+          </tr>
+          <tr>
+            <td><strong>이미지 AI</strong></td>
+            <td>Midjourney V8.1, Google 이미지 편집 흐름, Firefly·Canva 계열 편집 강화</td>
+            <td>스타일 일관성, 속도, 디테일, 수정 가능한 디자인 자산 중요</td>
+            <td>포스터, 썸네일, 카드뉴스, 동화책 삽화, 랜딩페이지 목업 이미지 제작</td>
+          </tr>
+          <tr>
+            <td><strong>코딩 / Agent</strong></td>
+            <td>Codex, Claude Code, Gemini Code Assist, Workspace Agents</td>
+            <td>코드 생성에서 프로젝트 실행·테스트·검수로 이동</td>
+            <td>HTML 페이지, 앱스스크립트, 랜딩페이지, 자동화 도구, 업무 에이전트 제작</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. 업데이트 영향도 도표</h2>
+      <p class="section-desc">
+        아래 도식은 각 AI 업데이트가 실제 현장에 미치는 영향을 상대적으로 표현한 것이다.
+        절대 수치가 아니라 “활용 우선순위”를 판단하기 위한 시각화다.
+      </p>
+
+      <div class="diagram-box matrix">
+        <div class="diagram-title">
+          <h3>AI 업데이트 영향도 매트릭스</h3>
+          <span class="pill">업무 자동화 · 창작 · 코딩 · 교육</span>
+        </div>
+
+        <svg viewBox="0 0 1100 520" role="img" aria-label="AI 업데이트 영향도 매트릭스">
+          <rect x="60" y="50" width="950" height="380" rx="28" fill="#fffdf8" stroke="#e8ddca"/>
+          <line x1="130" y1="380" x2="960" y2="380" stroke="#14213d" stroke-width="3"/>
+          <line x1="130" y1="380" x2="130" y2="92" stroke="#14213d" stroke-width="3"/>
+
+          <text x="545" y="470" text-anchor="middle" font-size="18" font-weight="900" fill="#14213d">실무 적용 난이도 낮음 → 높음</text>
+          <text x="36" y="250" text-anchor="middle" font-size="18" font-weight="900" fill="#14213d" transform="rotate(-90 36 250)">현장 영향도 낮음 → 높음</text>
+
+          <line x1="130" y1="308" x2="960" y2="308" stroke="#e8ddca"/>
+          <line x1="130" y1="236" x2="960" y2="236" stroke="#e8ddca"/>
+          <line x1="130" y1="164" x2="960" y2="164" stroke="#e8ddca"/>
+
+          <line x1="330" y1="92" x2="330" y2="380" stroke="#e8ddca"/>
+          <line x1="530" y1="92" x2="530" y2="380" stroke="#e8ddca"/>
+          <line x1="730" y1="92" x2="730" y2="380" stroke="#e8ddca"/>
+
+          <g>
+            <circle cx="290" cy="145" r="46" fill="#eef4ff" stroke="#4361ee" stroke-width="3"/>
+            <text x="290" y="140" text-anchor="middle" font-size="16" font-weight="900" fill="#14213d">GPT</text>
+            <text x="290" y="162" text-anchor="middle" font-size="12" fill="#667085">문서·기억</text>
+          </g>
+
+          <g>
+            <circle cx="410" cy="205" r="42" fill="#edf5ee" stroke="#6f8f7a" stroke-width="3"/>
+            <text x="410" y="200" text-anchor="middle" font-size="16" font-weight="900" fill="#14213d">Gemini</text>
+            <text x="410" y="222" text-anchor="middle" font-size="12" fill="#667085">검색·업무</text>
+          </g>
+
+          <g>
+            <circle cx="605" cy="150" r="48" fill="#f3efff" stroke="#7c3aed" stroke-width="3"/>
+            <text x="605" y="145" text-anchor="middle" font-size="16" font-weight="900" fill="#14213d">Claude</text>
+            <text x="605" y="167" text-anchor="middle" font-size="12" fill="#667085">장문·코드</text>
+          </g>
+
+          <g>
+            <circle cx="760" cy="170" r="50" fill="#fff4e5" stroke="#c89b3c" stroke-width="3"/>
+            <text x="760" y="165" text-anchor="middle" font-size="16" font-weight="900" fill="#14213d">Codex</text>
+            <text x="760" y="187" text-anchor="middle" font-size="12" fill="#667085">실행·테스트</text>
+          </g>
+
+          <g>
+            <circle cx="700" cy="260" r="44" fill="#fff7ed" stroke="#c2410c" stroke-width="3"/>
+            <text x="700" y="255" text-anchor="middle" font-size="16" font-weight="900" fill="#14213d">Video</text>
+            <text x="700" y="277" text-anchor="middle" font-size="12" fill="#667085">편집·광고</text>
+          </g>
+
+          <g>
+            <circle cx="470" cy="285" r="40" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+            <text x="470" y="280" text-anchor="middle" font-size="16" font-weight="900" fill="#14213d">Image</text>
+            <text x="470" y="302" text-anchor="middle" font-size="12" fill="#667085">디자인</text>
+          </g>
+
+          <rect x="760" y="400" width="250" height="45" rx="22" fill="#14213d"/>
+          <text x="885" y="429" text-anchor="middle" font-size="15" font-weight="900" fill="#fff">
+            우선순위: GPT + Claude + 이미지 AI부터
+          </text>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. 이미지형 카드로 보는 영역별 활용</h2>
+      <p class="section-desc">
+        아래 카드들은 실제 블로그나 강의 페이지에서 “이미지 섹션”처럼 보이도록 구성한 영역이다.
+        외부 이미지 없이 CSS 배경과 레이어 효과만으로 구현했다.
+      </p>
+
+      <div class="visual-grid">
+        <article class="visual-card">
+          <div class="mock-image image" data-label="IMAGE AI"></div>
+          <div class="visual-body">
+            <h3>이미지 AI 활용</h3>
+            <p>
+              포스터, 카드뉴스, 썸네일, 책 삽화, 강의용 시각자료를 빠르게 제작한다.
+              핵심은 스타일 일관성과 수정 가능한 디자인 구조다.
+            </p>
+          </div>
+        </article>
+
+        <article class="visual-card">
+          <div class="mock-image video" data-label="VIDEO AI"></div>
+          <div class="visual-body">
+            <h3>영상 AI 활용</h3>
+            <p>
+              Runway Agent와 Edit Studio 흐름을 활용해 쇼츠, 광고 영상, 사역 소개 영상,
+              세미나 홍보 영상을 더 빠르게 제작한다.
+            </p>
+          </div>
+        </article>
+
+        <article class="visual-card">
+          <div class="mock-image code" data-label="CODE AI"></div>
+          <div class="visual-body">
+            <h3>코딩 AI 활용</h3>
+            <p>
+              Codex와 Claude Code를 활용해 HTML, 랜딩페이지, 앱스스크립트,
+              자동화 도구를 실제로 구현하고 검수한다.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. 5월 주요 업데이트 타임라인</h2>
+      <p class="section-desc">
+        5월 업데이트를 날짜 중심으로 정리하면, 모델 성능 개선보다 파일, 기억, 코딩, 에이전트, 영상 편집 쪽 변화가 두드러진다.
+      </p>
+
+      <div class="timeline">
+        <article class="item">
+          <div class="date">5월 5일</div>
+          <div>
+            <h3>GPT-5.5 Instant와 Memory Sources</h3>
+            <p>
+              ChatGPT는 GPT-5.5 Instant를 중심으로 기본 응답 품질을 높이고,
+              과거 대화, 저장된 메모리, 파일, 연결된 Gmail 맥락을 더 잘 활용하는 방향으로 개선되었다.
+            </p>
+            <div class="badge-row">
+              <span class="badge">GPT-5.5</span>
+              <span class="badge">Memory Sources</span>
+              <span class="badge">개인화</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 14일</div>
+          <div>
+            <h3>Codex 모바일 원격 접속과 File Library 확장</h3>
+            <p>
+              Codex 작업을 모바일에서 확인하고 승인하거나 방향을 바꿀 수 있게 되었으며,
+              File Library가 더 넓은 사용자층으로 확장되어 이전 파일을 다시 불러와 이어서 작업하는 흐름이 강화되었다.
+            </p>
+            <div class="badge-row">
+              <span class="badge">Codex</span>
+              <span class="badge">Mobile Remote</span>
+              <span class="badge">File Library</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 19일</div>
+          <div>
+            <h3>Gemini 3.5 Flash와 Agentic Gemini 흐름</h3>
+            <p>
+              Google은 Gemini 3.5 Flash를 공개하며 agents와 coding에 강한 모델 방향을 제시했다.
+              Gemini는 검색, Workspace, Cloud, Enterprise 업무 흐름과 더 깊게 연결되고 있다.
+            </p>
+            <div class="badge-row">
+              <span class="badge">Gemini 3.5 Flash</span>
+              <span class="badge">Agents</span>
+              <span class="badge">Coding</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 21일</div>
+          <div>
+            <h3>Runway Aleph 2.0과 Edit Studio</h3>
+            <p>
+              Runway는 영상 생성보다 영상 수정과 편집에 초점을 맞춘 Aleph 2.0과 Edit Studio를 발표했다.
+              한 프레임의 변경을 영상 전체에 반영하는 방식이 핵심이다.
+            </p>
+            <div class="badge-row">
+              <span class="badge">Runway</span>
+              <span class="badge">Aleph 2.0</span>
+              <span class="badge">Edit Studio</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 28일</div>
+          <div>
+            <h3>Claude Opus 4.8과 Dynamic Workflows</h3>
+            <p>
+              Claude는 Opus 4.8과 Claude Code Dynamic Workflows를 통해 장시간 코드 작업과 다단계 에이전트 실행을 강화했다.
+              복잡한 프로젝트를 여러 하위 작업으로 나누어 처리하는 흐름이 중요해졌다.
+            </p>
+            <div class="badge-row">
+              <span class="badge">Claude Opus 4.8</span>
+              <span class="badge">Claude Code</span>
+              <span class="badge">Dynamic Workflows</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="date">5월 29일</div>
+          <div>
+            <h3>Codex Windows Computer Use</h3>
+            <p>
+              Codex는 Windows 환경에서 화면을 보고, 클릭하고, 입력하는 Computer Use 흐름을 강화했다.
+              이는 코딩 AI가 단순 코드 생성기가 아니라 실제 컴퓨터 작업 보조자로 이동하고 있음을 보여준다.
+            </p>
+            <div class="badge-row">
+              <span class="badge">Windows</span>
+              <span class="badge">Computer Use</span>
+              <span class="badge">Agentic Coding</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. 6월 업데이트 소식 및 준비 포인트</h2>
+      <p class="section-desc">
+        2026년 6월 1일 기준, 6월은 새로운 대형 발표보다 5월에 공개된 기능의 전환과 적용 확대를 확인해야 하는 시기다.
+      </p>
+
+      <table class="tool-table">
+        <thead>
+          <tr>
+            <th>6월 체크포인트</th>
+            <th>의미</th>
+            <th>준비할 것</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>GPT-4.5 종료 일정 확인</strong></td>
+            <td>ChatGPT에서 구형 모델 정리가 진행되는 흐름</td>
+            <td>업무 프롬프트를 GPT-5.5 기준으로 재검수</td>
+          </tr>
+          <tr>
+            <td><strong>Gemini 3.5 Flash 적용 확대</strong></td>
+            <td>Enterprise와 Search AI Mode에서 빠른 agentic 모델 활용 증가</td>
+            <td>Google Workspace 기반 교육자료와 업무 자동화 흐름 재정리</td>
+          </tr>
+          <tr>
+            <td><strong>Claude Code Opus 4.8 정착</strong></td>
+            <td>긴 코드 작업과 동적 워크플로의 실무 적용 가능성 증가</td>
+            <td>대형 프로젝트용 작업 지시서와 테스트 기준 마련</td>
+          </tr>
+          <tr>
+            <td><strong>Runway Agent / Edit Studio 실무화</strong></td>
+            <td>영상 AI가 생성보다 편집과 완성 중심으로 이동</td>
+            <td>쇼츠, 광고, 세미나 홍보 영상 템플릿 구축</td>
+          </tr>
+          <tr>
+            <td><strong>이미지 AI 워크플로 재정비</strong></td>
+            <td>한 장 생성보다 시리즈, 캐릭터, 브랜드 일관성이 중요해짐</td>
+            <td>포스터·카드뉴스·썸네일용 스타일 가이드 제작</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="alert">
+        <strong>6월 운영 핵심:</strong>
+        새 기능을 모두 따라가는 것보다, “내가 반복해서 만드는 결과물”을 기준으로 GPT, Gemini, Claude, 이미지 AI, 영상 AI, 코딩 AI의 역할을 나누는 것이 중요하다.
+      </div>
+    </section>
+
+    <section>
+      <h2>7. 실무 활용 워크플로 도식</h2>
+      <p class="section-desc">
+        아래 도식은 목회 콘텐츠, 강의 자료, 랜딩페이지, 카드뉴스, 영상 홍보물을 만들 때 사용할 수 있는 통합 AI 제작 흐름이다.
+      </p>
+
+      <div class="diagram-box flow">
+        <div class="diagram-title">
+          <h3>AI 콘텐츠 제작 파이프라인</h3>
+          <span class="pill">기획 → 제작 → 구현 → 검수</span>
+        </div>
+
+        <svg viewBox="0 0 1100 430" role="img" aria-label="AI 콘텐츠 제작 파이프라인">
+          <defs>
+            <marker id="arrow2" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#14213d" />
+            </marker>
+          </defs>
+
+          <rect x="35" y="55" width="170" height="110" rx="24" fill="#eef4ff" stroke="#c7d7fe"/>
+          <text x="120" y="100" text-anchor="middle" font-size="20" font-weight="900" fill="#14213d">1. 기획</text>
+          <text x="120" y="130" text-anchor="middle" font-size="14" fill="#667085">GPT / Claude</text>
+
+          <line x1="210" y1="110" x2="285" y2="110" stroke="#14213d" stroke-width="4" marker-end="url(#arrow2)"/>
+
+          <rect x="300" y="55" width="170" height="110" rx="24" fill="#edf5ee" stroke="#cce3d0"/>
+          <text x="385" y="100" text-anchor="middle" font-size="20" font-weight="900" fill="#14213d">2. 자료분석</text>
+          <text x="385" y="130" text-anchor="middle" font-size="14" fill="#667085">Gemini / NotebookLM</text>
+
+          <line x1="475" y1="110" x2="550" y2="110" stroke="#14213d" stroke-width="4" marker-end="url(#arrow2)"/>
+
+          <rect x="565" y="55" width="170" height="110" rx="24" fill="#fff4e5" stroke="#f5d7a6"/>
+          <text x="650" y="100" text-anchor="middle" font-size="20" font-weight="900" fill="#14213d">3. 이미지</text>
+          <text x="650" y="130" text-anchor="middle" font-size="14" fill="#667085">MJ / Firefly / Pics</text>
+
+          <line x1="740" y1="110" x2="815" y2="110" stroke="#14213d" stroke-width="4" marker-end="url(#arrow2)"/>
+
+          <rect x="830" y="55" width="220" height="110" rx="24" fill="#f3efff" stroke="#d7c8ff"/>
+          <text x="940" y="100" text-anchor="middle" font-size="20" font-weight="900" fill="#14213d">4. 영상 / 구현</text>
+          <text x="940" y="130" text-anchor="middle" font-size="14" fill="#667085">Runway / Codex</text>
+
+          <path d="M940 180 C940 260, 120 260, 120 215" fill="none" stroke="#c89b3c" stroke-width="5" marker-end="url(#arrow2)"/>
+          <text x="530" y="285" text-anchor="middle" font-size="17" font-weight="900" fill="#14213d">
+            검수 후 다시 기획으로 피드백: 메시지, 이미지, 코드, 영상 품질 반복 개선
+          </text>
+
+          <rect x="220" y="320" width="660" height="60" rx="30" fill="#14213d"/>
+          <text x="550" y="357" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">
+            최종 산출물: 설교자료 · 카드뉴스 · PPT · 영상 · 랜딩페이지 · 자동화 도구
+          </text>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <h2>8. 목적별 추천 조합</h2>
+      <p class="section-desc">
+        업데이트를 실제 업무에 적용하려면 도구를 한꺼번에 쓰기보다 역할을 분리해야 한다.
+      </p>
+
+      <div class="use-grid">
+        <div class="use-card">
+          <h3>목회 콘텐츠 제작</h3>
+          <p>
+            GPT로 설교문과 카드뉴스 원고를 정리하고, 이미지 AI로 시각 자료를 만들고,
+            Runway로 짧은 홍보 영상을 제작한다.
+          </p>
+        </div>
+
+        <div class="use-card">
+          <h3>강의 자료 제작</h3>
+          <p>
+            Gemini와 NotebookLM으로 자료를 분석하고, GPT로 강의 구조를 만들고,
+            Claude로 장문 교재와 워크북을 정리한다.
+          </p>
+        </div>
+
+        <div class="use-card">
+          <h3>홈페이지 / 랜딩페이지</h3>
+          <p>
+            GPT로 사양서를 만들고, Claude Code 또는 Codex로 HTML과 React를 구현하고,
+            이미지 AI로 목업 이미지를 제작한다.
+          </p>
+        </div>
+
+        <div class="use-card">
+          <h3>쇼츠 / 홍보 영상</h3>
+          <p>
+            GPT로 대본을 만들고, Runway Agent로 장면을 구성하고,
+            Edit Studio 계열로 영상의 분위기와 소품을 수정한다.
+          </p>
+        </div>
+
+        <div class="use-card">
+          <h3>AI 수익화 상품</h3>
+          <p>
+            최신 AI 업데이트를 월간 브리핑, 강의안, 템플릿, GPTS, 자동화 패키지로 묶어 판매 가능한 상품으로 전환한다.
+          </p>
+        </div>
+
+        <div class="use-card">
+          <h3>업무 자동화</h3>
+          <p>
+            Gemini Enterprise, GPT Memory, Claude Code Dynamic Workflows를 활용해 반복 문서, 신청자 관리, 보고서를 자동화한다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>9. 바로 사용할 수 있는 통합 프롬프트</h2>
+      <p class="section-desc">
+        아래 프롬프트는 5월 AI 업데이트를 활용해 하나의 프로젝트를 기획, 이미지화, 영상화, 코딩화하는 데 사용할 수 있다.
+      </p>
+
+      <div class="prompt-box">
+        <pre>역할:
+당신은 AI 업데이트 분석가, 콘텐츠 기획자, 이미지 디렉터, 영상 기획자, 코딩 에이전트 설계자입니다.
+
+목표:
+2026년 5월 AI 업데이트와 6월 활용 전략을 바탕으로 하나의 실무 프로젝트를 완성 가능한 구조로 설계합니다.
+
+입력 정보:
+1. 제작할 콘텐츠 주제:
+2. 대상 독자 또는 고객:
+3. 최종 산출물:
+   - 블로그 글
+   - 카드뉴스
+   - PPT
+   - 영상
+   - 랜딩페이지
+   - 자동화 도구
+4. 사용할 AI 도구:
+   - GPT
+   - Gemini
+   - Claude
+   - Runway
+   - Midjourney 또는 이미지 AI
+   - Codex 또는 Claude Code
+
+출력 형식:
+1. 핵심 메시지
+2. 콘텐츠 구조
+3. 이미지 콘셉트 5개
+4. 도표 또는 도식 구성 3개
+5. 영상 장면 구성 5개
+6. HTML 또는 랜딩페이지 섹션 구조
+7. 작업 순서
+8. 검수 체크리스트
+
+제한사항:
+- 최신 AI 업데이트를 단순 나열하지 말고 실제 활용법으로 연결합니다.
+- 각 AI 도구의 역할을 명확히 분리합니다.
+- 이미지와 영상은 각각 별도 프롬프트로 작성합니다.
+- 최종 결과물은 바로 실행 가능한 수준으로 작성합니다.</pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>10. 강의·블로그용 결론 문구</h2>
+      <p class="section-desc">
+        아래 문구는 이 HTML 페이지의 마지막 요약 문장으로 사용할 수 있다.
+      </p>
+
+      <div class="alert">
+        2026년 5월 AI 업데이트의 핵심은 “AI가 더 똑똑해졌다”가 아니라 “AI가 실제 일을 맡아 끝까지 수행하는 구조로 바뀌고 있다”는 점이다.
+        GPT는 기억과 코딩 실행을 강화하고, Gemini는 검색과 Workspace 기반 업무를 확장하며, Claude는 장문 사고와 코드 워크플로를 강화하고 있다.
+        여기에 Runway, Midjourney, Firefly, Canva 계열의 이미지·영상 AI를 결합하면, 한 사람도 기획자, 디자이너, 영상 제작자, 개발자, 마케터의 역할을 동시에 수행할 수 있다.
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>
+        이 페이지는 2026년 6월 1일 기준 공개된 AI 업데이트를 바탕으로 구성한 교육·브리핑용 HTML 자료다.
+        실제 기능 제공 여부는 사용자의 국가, 플랜, 워크스페이스, 계정 권한, 점진 배포 상태에 따라 달라질 수 있다.
+      </p>
+    </footer>
+
+  </main>
+</body>
+</html>
